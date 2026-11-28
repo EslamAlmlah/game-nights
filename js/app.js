@@ -70,7 +70,7 @@ const UI = {
   },
 
   nav() {
-    const tabs = [["home", "🏠"], ["games", "🎲"], ["board", "🏆"], ["nights", "📖"], ["more", "⚙️"]];
+    const tabs = [["home", "🏠"], ["games", "🎲"], ["board", "🏆"], ["nights", "📖"], ["talk", "💬"], ["more", "⚙️"]];
     return `<nav class="tabs">${tabs.map(([k, i]) => `<button class="${App.tab === k ? "on" : ""}" data-tab="${k}"><span>${i}</span>${t(k === "board" ? "board" : k)}</button>`).join("")}</nav>`;
   },
 
@@ -110,7 +110,7 @@ const UI = {
       <section class="card">${this.tug(Stats.totals())}
       <div class="stats3"><div><b>${Stats.streak()}🔥</b><small>${t("streak")}</small></div><div><b>${App.store.nights.filter(n => n.end).length}</b><small>${t("nightsPlayed")}</small></div>
       <div><b>${App.store.history.filter(h => h.g !== "bonus").length}</b><small>${t("games")}</small></div></div></section>
-      <section class="card"><div class="row"><button class="btn" data-tab="games">🎲 ${t("games")}</button><button class="btn" data-local="spin">🎡 ${t("spin")}</button><button class="btn" data-local="outside">📝 ${t("logOutside")}</button></div></section>`;
+      <section class="card"><div class="row"><button class="btn" data-tab="games">🎲 ${t("games")}</button><button class="btn" data-tab="talk">💬 ${App.lang === "ar" ? "بس بدنا نحكي" : "Just talk"}</button><button class="btn" data-local="spin">🎡 ${t("spin")}</button><button class="btn" data-local="outside">📝 ${t("logOutside")}</button></div></section>`;
   },
 
   countdownCard() {
@@ -195,7 +195,7 @@ const UI = {
       <div id="netres">${UI.netResult || ""}</div><button class="btn" data-local="netcheck">🔎 ${t("netCheck")}</button></section>
       <section class="card"><div class="row"><button class="btn" data-local="export">💾 ${t("exportData")}</button><label class="btn">📂 ${t("importData")}<input type="file" accept=".json" data-local-file="import" hidden></label>
       <button class="btn bad" data-local="wipe">🧹 ${t("wipe")}</button><button class="btn ghost" data-local="reset">🔁 ${t("resetIdentity")}</button></div></section>
-      <p class="muted small" style="text-align:center">v12</p>`;
+      <p class="muted small" style="text-align:center">v13</p>`;
   },
 
   customCard() {

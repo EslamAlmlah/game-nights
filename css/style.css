@@ -394,3 +394,16 @@ select { width: 100%; background: var(--bg2); border: 1px solid var(--line); bor
 @keyframes f4win { from { transform: scale(1); filter: brightness(1); } to { transform: scale(1.08); filter: brightness(1.35); } }
 @keyframes f4hint { 50% { transform: translateY(25%); } }
 @media (prefers-reduced-motion: reduce) { .f4-disc.drop, .f4-disc.win, .f4-col.open::after { animation: none; } }
+
+/* talk corner */
+.talk-q { background: linear-gradient(160deg, var(--accent2), var(--bg2)); border-radius: var(--radius); padding: 16px; margin: 12px 0; text-align: center; }
+.talk-q .row { justify-content: flex-start; }
+.talk-text { font-size: 1.35em; font-weight: 700; line-height: 1.45; margin: 18px 4px 20px; min-height: 3em; display: flex; align-items: center; justify-content: center; }
+.talk-btns { justify-content: center; }
+.talk-cats { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.talk-cats .chip { color: var(--text, inherit); font: inherit; font-size: .9em; }
+.talk-cats .chip small { color: var(--muted); margin-inline-start: 4px; }
+.talk-cats .chip.on { background: var(--accent); color: #1a1300; border-color: transparent; font-weight: 700; }
+.talk-cats .chip.on small { color: #4a3a00; }
+.linkbtn { background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; font: inherit; text-decoration: underline; }
+details summary { cursor: pointer; }
