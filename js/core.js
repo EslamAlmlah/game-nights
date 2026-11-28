@@ -37,8 +37,10 @@ const pname = id => PLAYERS[id] ? PLAYERS[id].name : (id === "tie" ? t("tie") : 
 const hostNow = () => Date.now() + App.skew;
 
 /* ---------- Shared store (merged on both devices) ---------- */
-const emptyStore = () => ({ history: [], nights: [], current: { id: null, u: 0 }, next: { at: null, u: 0 }, resetAt: 0, custom: [] });
+const emptyStore = () => ({ history: [], nights: [], current: { id: null, u: 0 }, next: { at: null, u: 0 }, resetAt: 0, custom: [], talk: emptyTalk() });
+const emptyTalk = () => ({ seen: {}, fav: {}, reset: {}, now: { id: null, by: null, u: 0 } });
 App.store = Object.assign(emptyStore(), LS.get("store", {}));
+App.store.talk = mergeTalk(App.store.talk, {});
 
 function mergeStore(a, b) {
   const out = emptyStore();
@@ -56,6 +58,7 @@ function mergeStore(a, b) {
   const custom = new Map();
   [...(a.custom || []), ...(b.custom || [])].forEach(x => { const cur = custom.get(x.id); if (!cur || (x.u || 0) > (cur.u || 0)) custom.set(x.id, x); });
   out.custom = [...custom.values()];
+  out.talk = mergeTalk(a.talk, b.talk);
   // A reset on either device wipes everything older on both.
   out.resetAt = Math.max(a.resetAt || 0, b.resetAt || 0);
   if (out.resetAt) {
@@ -63,6 +66,18 @@ function mergeStore(a, b) {
     out.nights = out.nights.filter(n => n.start > out.resetAt);
     if (out.current.id && !out.nights.some(n => n.id === out.current.id)) out.current = { id: null, u: out.resetAt };
   }
+  return out;
+}
+
+// Talk corner: questions already seen (union), favourites and category restarts (newest wins), the shared current question.
+function mergeTalk(a, b) {
+  a = a || {}; b = b || {};
+  const out = emptyTalk();
+  [a.seen, b.seen].forEach(m => Object.entries(m || {}).forEach(([k, v]) => { if (!(out.seen[k] >= v)) out.seen[k] = v; }));
+  [a.reset, b.reset].forEach(m => Object.entries(m || {}).forEach(([k, v]) => { if (!(out.reset[k] >= v)) out.reset[k] = v; }));
+  [a.fav, b.fav].forEach(m => Object.entries(m || {}).forEach(([k, v]) => { if (!out.fav[k] || v.u > out.fav[k].u) out.fav[k] = v; }));
+  const an = a.now || {}, bn = b.now || {};
+  out.now = (bn.u || 0) > (an.u || 0) ? bn : (an.u ? an : out.now);
   return out;
 }
 
